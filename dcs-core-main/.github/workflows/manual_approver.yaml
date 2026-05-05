@@ -1,0 +1,24 @@
+name: Manual Approval Step
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: "Version being published"
+        required: false
+        default: "latest"
+        type: string
+
+jobs:
+  wait-for-approval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Manual Approval
+        uses: trstringer/manual-approval@v1
+        with:
+          secret: ${{ secrets.GITHUB_TOKEN }}
+          approvers: subhankarb,Ryuk-me,driptanil,WeryZebra-Yue
+          minimum-approvals: 1
+          issue-title: "Approval needed for Release ${{ inputs.version }}"
+          issue-body: "Please approve or deny the creation of release and publishing to PyPI for version ${{ inputs.version }}"
+          exclude-workflow-initiator-as-approver: false
